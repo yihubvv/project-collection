@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Cart | Project Collection</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/mark.svg">
+  <link rel="preload" as="font" href="../../assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+  <script src="../../assets/js/preferences.js"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/projects.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="../../assets/js/navigation.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container navbar" aria-label="Main">
+      <a class="brand" href="../../index.html" aria-label="yihubvv project collection">
+        <img src="../../assets/images/mark.svg" width="35" height="35" alt="">yihubvv
+      </a>
+      <div class="utilities">
+        <a class="repo" href="../../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon back"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a>
+        <button type="button" class="theme-switch" aria-label="Switch to dark mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon moon"><path d="M20.8 13.1A9 9 0 1 1 10.9 3.2a7.2 7.2 0 0 0 9.9 9.9Z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container app-page shopping-cart">
+    <header class="page-title">
+      <span class="category">E-commerce</span>
+      <h1>Shopping Cart</h1>
+    </header>
+
+    <div id="app" v-cloak>
+      <div v-if="fruitList.length" class="cart-layout">
+        <section class="panel cart-items" aria-label="Items in your cart">
+          <div class="cart-header item-grid">
+            <label class="select-all">
+              <input type="checkbox" v-model="isAll" :indeterminate.prop="isPartial">
+              Select all
+            </label>
+            <span>Quantity</span>
+            <span>Subtotal</span>
+          </div>
+
+          <ul class="products">
+            <li v-for="item in fruitList" :key="item.id" class="product item-grid">
+              <label class="product-info">
+                <input type="checkbox" v-model="item.isChecked" :aria-label="'Select ' + item.name">
+                <span class="thumbnail"><img :src="item.icon" alt="" width="46" height="46"></span>
+                <span class="details">
+                  <strong>{{ item.name }}</strong>
+                  <span>{{ money(item.price) }} each</span>
+                </span>
+              </label>
+
+              <div class="quantity" role="group" :aria-label="item.name + ' quantity'">
+                <button type="button" @click="sub(item.id)" :disabled="item.num <= 1"
+                        :aria-label="'Decrease ' + item.name + ' quantity'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon minus"><path d="M5 12h14"/></svg></button>
+                <span>{{ item.num }}</span>
+                <button type="button" @click="add(item.id)"
+                        :aria-label="'Increase ' + item.name + ' quantity'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon plus"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+
+              <strong class="line-total">{{ money(item.num * item.price) }}</strong>
+              <button type="button" class="remove" :aria-label="'Remove ' + item.name"
+                      :title="'Remove ' + item.name" @click="del(item.id)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon trash"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></svg></button>
+            </li>
+          </ul>
+        </section>
+
+        <aside class="panel summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Order summary</h2>
+          <ul class="breakdown" v-if="selected.length">
+            <li v-for="item in selected" :key="item.id">
+              <span>{{ item.name }} × {{ item.num }}</span>
+              <span>{{ money(item.price * item.num) }}</span>
+            </li>
+          </ul>
+          <p class="hint" v-else>Select an item to see your total.</p>
+          <div class="total" aria-live="polite" aria-atomic="true">
+            <span>Total <small>({{ totalCount }} {{ totalCount === 1 ? 'item' : 'items' }})</small></span>
+            <strong>{{ money(totalPrice) }}</strong>
+          </div>
+          <button type="button" class="primary" @click="$refs.checkout.showModal()" :disabled="!totalCount">
+            Checkout <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon forward"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <button type="button" class="reset-cart" @click="resetCart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon reset"><path d="M3.5 10a8.5 8.5 0 1 1 1.7 7M3.5 4.5V10H9"/></svg>Reset cart</button>
+        </aside>
+      </div>
+
+      <section v-else class="panel empty-cart">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon cart"><path d="M2 4h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        <h2>Your cart is empty</h2>
+        <p>Restore the sample items to try again.</p>
+        <button type="button" class="primary" @click="resetCart">Restore cart</button>
+      </section>
+
+      <div class="cart-message" role="status">
+        <template v-if="removed">
+          <span>{{ removed.item.name }} removed.</span>
+          <button type="button" @click="undoRemove">Undo</button>
+        </template>
+      </div>
+
+      <dialog ref="checkout" class="panel preview" aria-labelledby="preview-title">
+        <div class="preview-heading">
+          <h2 id="preview-title">Order preview</h2>
+          <button type="button" class="remove" aria-label="Close" @click="$refs.checkout.close()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon close"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+        <ul class="breakdown">
+          <li v-for="item in selected" :key="item.id">
+            <span>{{ item.name }} × {{ item.num }}</span>
+            <span>{{ money(item.price * item.num) }}</span>
+          </li>
+        </ul>
+        <div class="total"><span>Total</span><strong>{{ money(totalPrice) }}</strong></div>
+        <p class="hint">This demo won’t place an order or charge you.</p>
+        <button type="button" class="primary" @click="$refs.checkout.close()">Back to cart</button>
+      </dialog>
+    </div>
+    <noscript>Enable JavaScript to use the shopping cart.</noscript>
+  </main>
+
+  <footer class="site-footer container">
+    <span>© 2026 yihubvv</span>
+    <span>Built with <svg aria-hidden="true" width="16" height="14" viewBox="0 0 32 28"><path fill="#41b883" d="M0 0h12l4 7 4-7h12L16 28Z"/><path fill="#35495e" d="M6 0h6l4 7 4-7h6L16 17.5Z"/></svg> Vue.js</span>
+  </footer>
+  <script src="../../assets/vendor/vue-2.7.16.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
