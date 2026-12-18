@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade Tracker | Project Collection</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/mark.svg">
+  <link rel="preload" as="font" href="../../assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+  <script src="../../assets/js/preferences.js"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/projects.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="../../assets/js/navigation.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container navbar" aria-label="Main">
+      <a class="brand" href="../../index.html" aria-label="yihubvv project collection">
+        <img src="../../assets/images/mark.svg" width="35" height="35" alt="">yihubvv
+      </a>
+      <div class="utilities">
+        <a class="repo" href="../../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon back"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All projects</a>
+        <button type="button" class="theme-switch" aria-label="Switch to dark mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon moon"><path d="M20.8 13.1A9 9 0 1 1 10.9 3.2a7.2 7.2 0 0 0 9.9 9.9Z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container app-page grades">
+    <header class="page-title">
+      <span class="category">Education</span>
+      <h1>Grade Tracker</h1>
+    </header>
+
+    <div id="app" class="grade-layout" v-cloak>
+      <section class="panel scores" aria-label="Scores by subject">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">No.</th>
+              <th scope="col">Subject</th>
+              <th scope="col">Score</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody v-if="list.length">
+            <tr v-for="(item, index) in list" :key="item.id">
+              <td class="row-number">{{ index + 1 }}</td>
+              <th scope="row">{{ item.subject }}</th>
+              <td class="number" :class="{ low: item.score < 60 }">{{ item.score }}</td>
+              <td>
+                <button class="remove" type="button" @click="deleteGrade(item.id)"
+                        :aria-label="'Delete score for ' + item.subject" title="Delete score">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon trash"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></svg>
+                  <span>Delete</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+          <tbody v-else>
+            <tr><td class="empty" colspan="4">No scores yet. Add your first score to get started.</td></tr>
+          </tbody>
+        </table>
+        <div class="totals" aria-live="polite" aria-atomic="true">
+          <div>Total score <strong>{{ totalScore }}</strong></div>
+          <div>Average score <strong>{{ averageScore }}</strong></div>
+        </div>
+      </section>
+
+      <form class="panel grade-form" @submit.prevent="addGrade">
+        <h2>Add a score</h2>
+        <label for="subject">Subject</label>
+        <input id="subject" ref="subject" v-model="subject" type="text" placeholder="e.g. History" required @input="error = ''">
+        <label for="score">Score</label>
+        <input id="score" v-model="score" type="number" step="0.01" min="0" inputmode="decimal"
+               placeholder="e.g. 85" required @input="error = ''">
+        <p v-if="error" role="alert" class="error">{{ error }}</p>
+        <button class="primary" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon plus"><path d="M12 5v14M5 12h14"/></svg>Add score</button>
+      </form>
+    </div>
+    <noscript>Enable JavaScript to use Grade Tracker.</noscript>
+  </main>
+
+  <footer class="site-footer container">
+    <span>© 2026 yihubvv</span>
+    <span>Built with <svg aria-hidden="true" width="16" height="14" viewBox="0 0 32 28"><path fill="#41b883" d="M0 0h12l4 7 4-7h12L16 28Z"/><path fill="#35495e" d="M6 0h6l4 7 4-7h6L16 17.5Z"/></svg> Vue.js</span>
+  </footer>
+  <script src="../../assets/vendor/vue-2.7.16.min.js"></script>
+  <script src="../../assets/js/session.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

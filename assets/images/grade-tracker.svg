@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="282" viewBox="0 0 600 282" fill="none">
+  <defs>
+    <filter id="lift" x="-60%" y="-60%" width="220%" height="240%">
+      <feDropShadow dx="3" dy="12" stdDeviation="10" flood-color="#283055" flood-opacity=".16"/>
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#17213d" flood-opacity=".15"/>
+    </filter>
+    <filter id="small" x="-60%" y="-60%" width="220%" height="230%">
+      <feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#1a193a" flood-opacity=".22"/>
+    </filter>
+    <linearGradient id="paper" x2=".88" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#f5f5fb"/>
+    </linearGradient>
+    <linearGradient id="silver">
+      <stop stop-color="#757f9c"/><stop offset=".28" stop-color="#fff"/><stop offset=".65" stop-color="#a3abc0"/><stop offset="1" stop-color="#616d8a"/>
+    </linearGradient>
+    <linearGradient id="back" x2="1" y2="1">
+      <stop stop-color="#ffad66"/><stop offset=".63" stop-color="#f78139"/><stop offset="1" stop-color="#e26325"/>
+    </linearGradient>
+    <linearGradient id="case" x2=".85" y2="1">
+      <stop stop-color="#57628a"/><stop offset="1" stop-color="#293151"/>
+    </linearGradient>
+    <linearGradient id="key" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#d7ddeb"/>
+    </linearGradient>
+    <linearGradient id="clip" x2="0" y2="1">
+      <stop stop-color="#80879c"/><stop offset=".16" stop-color="#fff"/><stop offset=".52" stop-color="#ccd1e1"/><stop offset="1" stop-color="#939ab2"/>
+    </linearGradient>
+  </defs>
+  <path transform="translate(139 119) scale(0.72)" d="M0-15Q1.8-2 13 0 2 2 0 15-2 2-13 0-2-2 0-15" fill="#e98952"/>
+  <path transform="translate(424 74) scale(1.2)" d="M0-15Q1.8-2 13 0 2 2 0 15-2 2-13 0-2-2 0-15" fill="#f48c42"/>
+  <path transform="translate(447 50) scale(0.52)" d="M0-15Q1.8-2 13 0 2 2 0 15-2 2-13 0-2-2 0-15" fill="#f2a36f"/>
+  <path d="m163 71-12-8m23-4-4-13" stroke="#f69852" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(275 140) rotate(-10)">
+    <g filter="url(#lift)">
+      <rect x="-88" y="-95" width="176" height="204" rx="15" fill="#cb5320"/>
+      <rect x="-88" y="-99" width="176" height="204" rx="15" fill="url(#back)" stroke="#ffa460" stroke-width="1.5"/>
+      <rect x="-76" y="-83" width="152" height="176" rx="6" fill="#d6b295"/>
+      <rect x="-76" y="-86" width="152" height="176" rx="6" fill="url(#paper)"/>
+    </g>
+    <g filter="url(#small)">
+      <path d="M-32-70a4 4 0 0 1-4-4v-15q0-6 5-6h15a16 16 0 0 1 32 0h15q5 0 5 6v15a4 4 0 0 1-4 4Z" fill="url(#clip)" stroke="#969bb0" stroke-width=".8"/>
+      <circle cy="-98" r="5" fill="#5e6881"/>
+      <rect x="-35" y="-74" width="70" height="5" rx="2" fill="#858ba0"/>
+    </g>
+    <rect x="-59" y="-52" width="59" height="9" rx="4.5" fill="#3c4661"/>
+    <rect x="-59" y="-35" width="51" height="4" rx="2" fill="#c0c9db"/>
+    <path d="M-59-11H58M-59 11H58M-59 33H58M-59 55H58" stroke="#e1e5f0" stroke-width="1.6"/>
+    <rect x="-56" y="30" width="16" height="24" rx="3.5" fill="#ffb76f"/>
+    <rect x="-31" y="11" width="16" height="43" rx="3.5" fill="#f98445"/>
+    <rect x="-6" y="21" width="16" height="33" rx="3.5" fill="#ffb76f"/>
+    <rect x="19" y="-6" width="16" height="60" rx="3.5" fill="#ed672a"/>
+    <rect x="-59" y="67" width="100" height="4" rx="2" fill="#d4daea"/>
+    <g transform="translate(37 -39) rotate(21)" stroke="#ee6231">
+      <circle r="24" fill="#fff7ec" stroke-width="2.6"/>
+      <path d="m-14 10 7-20h2l7 20m-13-6h10M5-3h11M10.5-8.5v11" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(372 172) rotate(13)" filter="url(#lift)">
+    <rect x="-49" y="-64" width="98" height="138" rx="15" fill="#1d2440"/>
+    <rect x="-49" y="-69" width="98" height="138" rx="15" fill="url(#case)" stroke="#606983" stroke-width="1.5"/>
+    <rect x="-38" y="-56" width="76" height="31" rx="6" fill="#1d253f"/>
+    <rect x="-37" y="-53" width="74" height="28" rx="5" fill="#d8e9e4"/>
+    <path d="M8-47H-1v8h9v-8 16H0m22 0h-9v-16h9Zm-9-8h9" fill="none" stroke="#34445a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(-37.5 -14)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(-17.5 -14)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(2.5 -14)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(22.5 -14)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#back)"/></g>
+    <g transform="translate(-37.5 5)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(-17.5 5)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(2.5 5)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(22.5 5)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#back)"/></g>
+    <g transform="translate(-37.5 24)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(-17.5 24)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(2.5 24)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(22.5 24)"><rect y="2.2" width="15" height="33" rx="4" fill="#181d36"/><rect width="15" height="33" rx="4" fill="url(#back)"/></g>
+    <g transform="translate(-37.5 43)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(-17.5 43)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    <g transform="translate(2.5 43)"><rect y="2.2" width="15" height="14" rx="4" fill="#181d36"/><rect width="15" height="14" rx="4" fill="url(#key)"/></g>
+    
+    <path d="M27 38h6m-6 4h6" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>

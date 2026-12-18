@@ -1,0 +1,41 @@
+.tasks {
+  max-width: 720px;
+  --accent: var(--blue);
+  --accent-tint: var(--blue-tint);
+  --button: #3e5cda;
+  --button-hover: #2b47c7;
+}
+.task-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 24px; }
+.task-list { padding: 0; list-style: none; }
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 17px 13px 26px;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+}
+.task label { cursor: pointer; display: flex; flex: 1; align-items: center; gap: 15px; font-size: 17px; padding-block: 8px; }
+.task label span { overflow-wrap: anywhere; }
+.task input { margin: 0; width: 19px; height: 19px; cursor: pointer; accent-color: var(--button); flex: none; }
+.task input:checked + span { color: var(--muted); text-decoration: line-through; }
+.task-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 18px 25px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.clear { font-weight: 640; }
+
+@media (max-width: 560px) {
+  .task-entry { padding: 15px; gap: 8px; }
+  .task-entry input:not([type="checkbox"]) { padding: 12px 10px; }
+  .task-entry .primary { padding: 10px 14px; font-size: 15px; }
+  .task-entry .plus { display: none; }
+  .task { padding: 11px 11px 11px 17px; }
+  .task-footer { font-size: 13px; padding: 16px; }
+}
