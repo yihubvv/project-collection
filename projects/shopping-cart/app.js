@@ -66,7 +66,7 @@ const app = new Vue({
   },
   methods: {
     money(value) {
-      return '¥' + value.toFixed(2)
+      return '$' + value.toFixed(2)
     },
     add(id) {
       const item = this.fruitList.find(item => item.id === id)
