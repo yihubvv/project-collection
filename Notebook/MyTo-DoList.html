@@ -14,7 +14,7 @@
       <!-- Task input -->
       <header class="header">
         <h1>My To-Do List</h1>
-        <input v-model="taskText" placeholder="Enter a task" class="new-todo" />
+        <input v-model="taskText" placeholder="Enter a task" class="new-todo" @keyup.enter="addTask"/>
         <button class="add" @click="addTask">Add Task</button>
       </header>
       <!-- Task list -->
@@ -32,7 +32,7 @@
       <!-- Task count and clear button -->
       <footer class="footer">
         <!-- Task count -->
-        <span class="todo-count">Total:<strong> {{count}} </strong></span>
+        <span class="todo-count">Total:<strong> {{tasks.length}} </strong></span>
         <!-- Clear all tasks -->
         <button class="clear-completed" @click="clear">Clear All Tasks</button>
       </footer>
@@ -44,7 +44,6 @@
       const app = new Vue({
         el: "#app",
         data: {
-          count: 3,
           idCalc: 4,
           taskText: "",
           tasks: [
@@ -65,14 +64,12 @@
         methods: {
           deleteTask(id) {
             this.tasks = this.tasks.filter((item) => item.id !== id);
-            this.count--;
           },
           clear() {
             this.tasks = [];
-            this.count = 0;
           },
           addTask() {
-            task = this.taskText.trim();
+            const task = this.taskText.trim();
             if (task !== "") {
               this.tasks.push({
                 name: task,
