@@ -33,9 +33,9 @@
     <!-- Task count and clear button -->
     <footer class="footer">
       <!-- Task count -->
-      <span class="todo-count">Total:<strong> 1 </strong></span>
+      <span class="todo-count">Total:<strong> {{count}} </strong></span>
       <!-- Clear all tasks -->
-      <button class="clear-completed">
+      <button class="clear-completed" @click:clear()>
         Clear All Tasks
       </button>
     </footer>
@@ -47,6 +47,7 @@
     const app = new Vue({
       el: '#app',
       data: {
+        count: 3,
         tasks: [{
           name: 'Swimming',
           id: 1
@@ -61,6 +62,12 @@
       methods: {
         deleteTask(id) {
           this.tasks = this.tasks.filter(item => item.id !== id)
+          this.count --
+        },
+
+        clear(){
+          this.tasks= []
+          this.count = 0
         }
       }
     })
