@@ -1,77 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/index.css" />
+    <title>My To-Do List</title>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="./css/index.css" />
-  <title>My To-Do List</title>
-</head>
-
-<body>
-
-  <!-- Notebook -->
-  <section id="app">
-    <!-- Task input -->
-    <header class="header">
-      <h1>My To-Do List</h1>
-      <input placeholder="Enter a task" class="new-todo" />
-      <button class="add">Add Task</button>
-    </header>
-    <!-- Task list -->
-    <section class="main">
-      <ul class="todo-list">
-        <li class="todo" v-for="(task,index) in tasks" :key="task.id">
-          <div class="view">
-            <span class="index">{{index + 1}}.</span> <label>{{task.name}}</label>
-            <button class="destroy" @click="deleteTask(task.id)"></button>
-          </div>
-        </li>
-      </ul>
+  <body>
+    <!-- Notebook -->
+    <section id="app">
+      <!-- Task input -->
+      <header class="header">
+        <h1>My To-Do List</h1>
+        <input v-model="taskText" placeholder="Enter a task" class="new-todo" />
+        <button class="add" @click="addTask">Add Task</button>
+      </header>
+      <!-- Task list -->
+      <section class="main">
+        <ul class="todo-list">
+          <li class="todo" v-for="(task,index) in tasks" :key="task.id">
+            <div class="view">
+              <span class="index">{{index + 1}}.</span>
+              <label>{{task.name}}</label>
+              <button class="destroy" @click="deleteTask(task.id)"></button>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <!-- Task count and clear button -->
+      <footer class="footer">
+        <!-- Task count -->
+        <span class="todo-count">Total:<strong> {{count}} </strong></span>
+        <!-- Clear all tasks -->
+        <button class="clear-completed" @click="clear">Clear All Tasks</button>
+      </footer>
     </section>
-    <!-- Task count and clear button -->
-    <footer class="footer">
-      <!-- Task count -->
-      <span class="todo-count">Total:<strong> {{count}} </strong></span>
-      <!-- Clear all tasks -->
-      <button class="clear-completed" @click:clear()>
-        Clear All Tasks
-      </button>
-    </footer>
-  </section>
 
-  <!-- Vue setup -->
-  <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
-  <script>
-    const app = new Vue({
-      el: '#app',
-      data: {
-        count: 3,
-        tasks: [{
-          name: 'Swimming',
-          id: 1
-        }, {
-          name: 'Jogging',
-          id: 2
-        }, {
-          name: 'Running',
-          id: 3
-        }]
-      },
-      methods: {
-        deleteTask(id) {
-          this.tasks = this.tasks.filter(item => item.id !== id)
-          this.count --
+    <!-- Vue setup -->
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+    <script>
+      const app = new Vue({
+        el: "#app",
+        data: {
+          count: 3,
+          idCalc: 4,
+          taskText: "",
+          tasks: [
+            {
+              name: "Swimming",
+              id: 1,
+            },
+            {
+              name: "Jogging",
+              id: 2,
+            },
+            {
+              name: "Running",
+              id: 3,
+            },
+          ],
         },
-
-        clear(){
-          this.tasks= []
-          this.count = 0
-        }
-      }
-    })
-  </script>
-</body>
-
+        methods: {
+          deleteTask(id) {
+            this.tasks = this.tasks.filter((item) => item.id !== id);
+            this.count--;
+          },
+          clear() {
+            this.tasks = [];
+            this.count = 0;
+          },
+          addTask() {
+            task = this.taskText.trim();
+            if (task !== "") {
+              this.tasks.push({
+                name: task,
+                id: this.idCalc,
+              });
+              this.idCalc++;
+            } else {
+              alert("Please enter a valid input");
+            }
+            this.taskText = "";
+          },
+        },
+      });
+    </script>
+  </body>
 </html>
